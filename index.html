@@ -1,0 +1,100 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>4amfiction</title><meta name="description" content="Original UK garage, house, trap, hip-hop and R&B by 4amfiction.">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0B0B0D;--bg2:#121216;--up:#1B1B20;--tx:#F5F5F5;--mu:#92929B;--ac:#A99CE6;color-scheme:dark}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{background:var(--bg);color:var(--tx);font:15px/1.6 Manrope,system-ui,sans-serif;padding-bottom:120px}
+h1,h2,.logo{font-family:'Space Grotesk',system-ui,sans-serif;letter-spacing:-.03em;line-height:1.1}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-width:40px;min-height:40px}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+nav{position:fixed;inset:0 auto 0 0;width:210px;background:var(--bg2);padding:28px 18px;display:flex;flex-direction:column;gap:4px}
+.logo{font-size:22px;margin-bottom:24px}nav a{padding:8px 10px;border-radius:6px;color:var(--mu)}nav a:hover{color:var(--tx);background:var(--up)}
+main{margin-left:210px;padding:32px clamp(16px,4vw,56px);max-width:1400px}section{margin-bottom:64px}h2{font-size:24px;margin-bottom:18px}
+.hero{min-height:360px;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:16px;padding:32px;border-radius:14px;background:linear-gradient(0deg,#0b0b0df2,#0b0b0d55),var(--art,linear-gradient(#121216,#29263d))center/cover}
+h1{font-size:clamp(48px,10vw,128px)}.hero p{max-width:46ch}
+.main-btn{background:var(--ac);color:var(--bg);padding:8px 22px;border-radius:99px;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:20px}
+.card{text-align:left;min-width:0}.art{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;background:var(--up);margin-bottom:8px}
+.card:hover .art{filter:brightness(1.2)}.card b,.card small,.row span{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}small{color:var(--mu)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}.chips button{background:var(--up);border-radius:99px;padding:0 16px}.chips [aria-pressed=true]{background:var(--tx);color:var(--bg)}
+.row{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:left;padding:8px;border-radius:8px}.row:hover{background:var(--up)}.row img,.row i{width:48px;height:48px;margin:0}
+[aria-current=true] b{color:var(--ac)}
+footer{position:fixed;inset:auto 0 0;background:var(--up);padding:8px 16px calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 2fr 1fr;gap:4px 16px;align-items:center;z-index:2}
+.now{display:flex;gap:10px;align-items:center;min-width:0}.now .art{width:52px;height:52px;margin:0}.now div{min-width:0;white-space:nowrap;overflow:hidden}
+.ctl{text-align:center}.seek{display:flex;gap:8px;align-items:center;font-size:12px}input[type=range]{width:100%;accent-color:var(--ac)}.vol{display:flex;justify-content:flex-end;gap:8px}.vol input{max-width:110px}
+.on{color:var(--ac)}#queue{position:fixed;right:12px;bottom:120px;width:min(320px,calc(100% - 24px));max-height:50vh;overflow:auto;background:var(--bg2);border:1px solid #34343c;border-radius:10px;padding:10px;z-index:3}[hidden]{display:none!important}#msg{grid-column:1/-1;color:#f0a8a8;text-align:center}
+@media(max-width:760px){body{padding-bottom:215px}nav{inset:auto 0 0;width:auto;flex-direction:row;overflow-x:auto;padding:4px 6px calc(4px + env(safe-area-inset-bottom));z-index:4;font-size:13px}.logo{display:none}nav a{flex:none}main{margin:0;padding-top:16px}.hero{min-height:300px;padding:20px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}footer{bottom:calc(48px + env(safe-area-inset-bottom));grid-template-columns:1fr;padding-bottom:6px}.vol input{display:none}.vol{position:absolute;right:8px;top:12px}.now{padding-right:56px}#queue{bottom:220px}}
+</style></head><body>
+<nav aria-label="Main"><a class="logo" href="#home">4amfiction</a><a href="#home">⌂ Home</a><a href="#library">♫ Library</a><a href="#albums">◉ Albums</a><a href="#playlists">≡ Playlists</a><a href="#genres">◇ Genres</a><a href="#about">○ About</a></nav>
+<main>
+<section id="home" class="hero"><h1>4amfiction</h1><p>Independent producer and sound designer. UK garage, house, trap, hip-hop and R&amp;B.</p><button class="main-btn" id="feat" hidden></button></section>
+<p id="status" role="status">Loading music…</p>
+<section><h2>Recently added</h2><div class="grid" id="recent"></div></section>
+<section><h2>Featured</h2><div class="grid" id="featured"></div></section>
+<section id="genres"><h2>Browse by genre</h2><div class="chips" id="chips"></div><div id="library"></div></section>
+<section id="albums"><h2>Albums</h2><div class="grid" id="albumGrid"></div></section>
+<section id="playlists"><h2>Playlists</h2><div class="grid" id="listGrid"></div></section>
+<section id="about"><h2>About</h2><p id="bio"></p><h2 style="margin-top:32px">Work together</h2><p id="contact"></p></section>
+</main>
+<div id="queue" hidden></div>
+<footer aria-label="Player">
+<div class="now"><span id="nowArt"></span><div><b id="title">Nothing playing</b><br><small id="artist">Choose a track</small></div></div>
+<div class="ctl"><button id="shuf" aria-label="Shuffle" aria-pressed="false">⇄</button><button id="prev" aria-label="Previous">⏮</button><button id="play" class="main-btn" aria-label="Play">▶</button><button id="next" aria-label="Next">⏭</button><button id="rep" aria-label="Repeat" aria-pressed="false">↻</button>
+<div class="seek"><span id="cur">0:00</span><input id="seek" type="range" min="0" max="100" value="0" step="0.1" aria-label="Seek"><span id="dur">0:00</span></div></div>
+<div class="vol"><input id="vol" type="range" min="0" max="1" step="0.01" value="1" aria-label="Volume"><button id="qbtn" aria-label="Queue" aria-expanded="false">☰</button></div>
+<div id="msg" role="alert" hidden></div>
+</footer>
+<script>
+const $=id=>document.getElementById(id), audio=new Audio();
+const GENRES=['All','UK Garage','House','Trap','Hip-Hop','R&B'];
+let tracks=[],queue=[],pos=-1,genre='All',shuffle=false,repeat=false,history=[];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const time=s=>isFinite(s)?Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0'):'0:00';
+const art=t=>t.cover?`<img class="art" src="${esc(t.cover)}" alt="" loading="lazy">`:'<i class="art"></i>';
+function item(t,list,cls){const b=document.createElement('button');b.className=cls;b.dataset.id=t.id;
+ b.innerHTML=art(t)+`<span><b>${esc(t.title)}</b><small>${esc(t.genre)}</small></span>`+(cls==='row'?`<small>${esc(t.duration)}</small>`:'');
+ b.onclick=()=>start(list,list.indexOf(t));return b}
+function fill(id,list,cls,empty){const el=$(id);el.replaceChildren(...list.map(t=>item(t,list,cls)));if(!list.length)el.textContent=empty;mark()}
+function library(){fill('library',genre==='All'?tracks:tracks.filter(t=>t.genre===genre),'row','No tracks here yet.');
+ [...$('chips').children].forEach(c=>c.setAttribute('aria-pressed',c.textContent===genre))}
+function collections(key,id){const g={};tracks.forEach(t=>t[key]&&(g[t[key]]??=[]).push(t));
+ $(id).replaceChildren(...Object.entries(g).map(([name,list])=>{const b=document.createElement('button');b.className='card';
+ b.innerHTML=art(list[0])+`<b>${esc(name)}</b><small>${list.length} track${list.length>1?'s':''}</small>`;b.onclick=()=>start(list,0);return b}));
+ if(!Object.keys(g).length)$(id).textContent='None yet.'}
+function mark(){const id=queue[pos]?.id;document.querySelectorAll('[data-id]').forEach(e=>e.setAttribute('aria-current',+e.dataset.id===id))}
+function start(list,i){queue=[...list];history=[];load(i)}
+function load(i){pos=i;const t=queue[i];$('msg').hidden=true;audio.src=t.audio;play();
+ $('title').textContent=t.title;$('artist').textContent=t.artist||'4amfiction';$('nowArt').innerHTML=art(t);
+ if('mediaSession' in navigator)navigator.mediaSession.metadata=new MediaMetadata({title:t.title,artist:t.artist||'4amfiction',artwork:t.cover?[{src:t.cover}]:[]});
+ mark();drawQueue()}
+function fail(){$('msg').textContent='This track couldn’t play. Press play to retry or pick another.';$('msg').hidden=false}
+function play(){audio.play().catch(e=>{if(e.name!=='AbortError')fail()})}
+function toggle(){if(pos<0){if(tracks.length)start(tracks,0);return}if(audio.error)load(pos);else audio.paused?play():audio.pause()}
+function next(auto){if(pos<0)return;let i=pos+1;
+ if(shuffle&&queue.length>1){do{i=Math.floor(Math.random()*queue.length)}while(i===pos)}
+ else if(i>=queue.length){if(auto&&!repeat)return;i=0}
+ history.push(pos);load(i)}
+function prev(){if(pos<0)return;if(audio.currentTime>3){audio.currentTime=0;return}load(history.length?history.pop():(pos-1+queue.length)%queue.length)}
+function drawQueue(){$('queue').innerHTML='<b>Queue</b>';queue.forEach((t,i)=>{const b=item(t,queue,'row');b.onclick=()=>load(i);$('queue').append(b)});mark()}
+$('play').onclick=toggle;$('next').onclick=()=>next();$('prev').onclick=prev;
+$('shuf').onclick=e=>{shuffle=!shuffle;e.target.classList.toggle('on',shuffle);e.target.setAttribute('aria-pressed',shuffle)};
+$('rep').onclick=e=>{repeat=!repeat;e.target.classList.toggle('on',repeat);e.target.setAttribute('aria-pressed',repeat)};
+$('qbtn').onclick=()=>{const q=$('queue');q.hidden=!q.hidden;$('qbtn').setAttribute('aria-expanded',!q.hidden)};
+$('vol').oninput=e=>audio.volume=e.target.value;
+$('seek').oninput=e=>{if(audio.duration)audio.currentTime=e.target.value/100*audio.duration};
+audio.ontimeupdate=audio.ondurationchange=()=>{$('cur').textContent=time(audio.currentTime);$('dur').textContent=time(audio.duration);$('seek').value=audio.duration?audio.currentTime/audio.duration*100:0};
+audio.onplay=audio.onpause=()=>{$('play').textContent=audio.paused?'▶':'❚❚';$('play').setAttribute('aria-label',audio.paused?'Play':'Pause')};
+audio.onended=()=>next(true);audio.onerror=fail;
+if('mediaSession' in navigator){const m=navigator.mediaSession;m.setActionHandler('nexttrack',()=>next());m.setActionHandler('previoustrack',prev)}
+GENRES.forEach(g=>{const b=document.createElement('button');b.textContent=g;b.onclick=()=>{genre=g;library()};$('chips').append(b)});
+fetch('tracks.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+ tracks=(d.tracks||[]).filter(t=>t.title&&t.audio).map((t,id)=>({...t,id})).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
+ $('status').textContent=tracks.length?'':'The first release is on its way.';
+ const featured=tracks.filter(t=>t.featured);
+ fill('recent',tracks.slice(0,6),'card','Nothing uploaded yet.');fill('featured',featured,'card','No featured tracks yet.');
+ library();collections('album','albumGrid');collections('playlist','listGrid');
+ const f=featured[0]||tracks[0];if(f){$('feat').hidden=false;$('feat').textContent='▶ Play '+f.title;$('feat').onclick=()=>start(tracks,tracks.indexOf(f));if(f.cover)$('home').style.setProperty('--art',`url("${encodeURI(f.cover)}")`)}
+ $('bio').textContent=d.bio||'Biography coming soon.';
+ $('contact').innerHTML=(d.email?`<a href="mailto:${esc(d.email)}">${esc(d.email)}</a><br>`:'')+(d.links||[]).filter(l=>/^https:\/\//.test(l.url)).map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('<br>')||'Contact details coming soon.';
+}).catch(()=>$('status').textContent='The music list couldn’t load. Refresh to try again.');
+</script></body></html>

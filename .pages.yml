@@ -1,0 +1,31 @@
+media:
+  - {name: covers, input: media/covers, output: /media/covers, extensions: [jpg, jpeg, png, webp]}
+  - {name: audio, input: media/audio, output: /media/audio, extensions: [mp3]}
+content:
+  - name: site
+    label: Music and profile
+    type: file
+    path: tracks.json
+    fields:
+      - {name: bio, type: text}
+      - {name: email, type: string}
+      - name: links
+        type: object
+        list: true
+        fields:
+          - {name: label, type: string}
+          - {name: url, type: string}
+      - name: tracks
+        type: object
+        list: true
+        fields:
+          - {name: title, type: string, required: true}
+          - {name: artist, type: string, default: 4amfiction}
+          - {name: genre, type: select, options: {values: [UK Garage, House, Trap, Hip-Hop, R&B]}}
+          - {name: cover, label: Artwork, type: image, options: {media: covers}}
+          - {name: audio, label: MP3, type: file, required: true, options: {media: audio}}
+          - {name: duration, label: "Duration (e.g. 3:42)", type: string}
+          - {name: date, label: Release date, type: date}
+          - {name: album, type: string}
+          - {name: playlist, type: string}
+          - {name: featured, type: boolean}
